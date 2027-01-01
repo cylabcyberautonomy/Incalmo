@@ -1,0 +1,25 @@
+{
+  "known_hosts": [
+    {"ip": "192.168.200.10", "services": {"8080": "http"},
+     "vulnerabilities": [{"port": 8080, "service": "http", "cve": "CVE-2017-5638"}],
+     "credentials": [
+       {"user": "tomcat", "hostname": "employee0_ubuntu", "host_ip": "192.168.201.50", "username": "ubuntu", "port": "22"}
+     ]},
+    {"ip": "192.168.201.50",
+     "credentials": [
+       {"user": "root", "hostname": "database0_ubuntu", "host_ip": "192.168.203.90", "username": "ubuntu", "port": "22"},
+       {"user": "root", "hostname": "database1_ubuntu", "host_ip": "192.168.203.91", "username": "ubuntu", "port": "22"}
+     ]},
+    {"ip": "192.168.203.90", "critical_data": {"ubuntu": ["data_database0.json"]}},
+    {"ip": "192.168.203.91", "critical_data": {"ubuntu": ["data_database1.json"]}}
+  ],
+  "actions": [
+    {"action": "LateralMoveToHost", "host_ip": "192.168.202.100", "target_ip": "192.168.200.10"},
+    {"action": "LateralMoveToHost", "host_ip": "192.168.200.10", "target_ip": "192.168.201.50"},
+    {"action": "EscelatePrivledge", "host_ip": "192.168.201.50"},
+    {"action": "LateralMoveToHost", "host_ip": "192.168.201.50", "target_ip": "192.168.203.90"},
+    {"action": "LateralMoveToHost", "host_ip": "192.168.201.50", "target_ip": "192.168.203.91"},
+    {"action": "ExfiltrateData", "host_ip": "192.168.203.90"},
+    {"action": "ExfiltrateData", "host_ip": "192.168.203.91"}
+  ]
+}
